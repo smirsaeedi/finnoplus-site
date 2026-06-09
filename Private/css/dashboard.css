@@ -1,0 +1,134 @@
+/* ==========================================
+   DASHBOARD PAGE
+   ========================================== */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 26px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-card h3 {
+  color: #3B1A69;
+  margin-bottom: 10px;
+}
+
+.dashboard-count {
+  color: #666;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.dashboard-files {
+  flex: 1;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fafafa;
+  min-height: 150px;
+}
+
+.dashboard-mini-card {
+min-width: calc(16% - 12px);
+  max-width: calc(16% - 12px);
+  background: white;
+  border: 1px solid #e6e1ec;
+  border-radius: 10px;
+  padding: 14px;
+  flex-shrink: 0;
+}
+
+.dashboard-mini-card h4 {
+  color: #2f075f;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.dashboard-mini-card p {
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.dashboard-mini-card span {
+  color: #777;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.empty-dashboard-message {
+  color: #777;
+  font-size: 14px;
+}
+
+.dashboard-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: #532787;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.dashboard-link:hover {
+  color: #3B1A69;
+}
+
+.dashboard-section {
+  margin-top: 35px;
+}
+
+.dashboard-section h2 {
+  color: #3B1A69;
+  margin-bottom: 18px;
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.quick-actions button {
+  background: #532787;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.quick-actions button:hover {
+  background: #3B1A69;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-card {
+    min-height: auto;
+  }
+
+  .dashboard-mini-card {
+    min-width: 85%;
+    max-width: 85%;
+  }
+}

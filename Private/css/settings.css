@@ -1,0 +1,59 @@
+/* ==========================================
+   SETTINGS PAGE
+   ========================================== */
+
+.settings-card {
+  background: white;
+
+  border-radius: 12px;
+
+  padding: 30px;
+
+  margin-bottom: 25px;
+
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.06);
+}
+
+.settings-card h2 {
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   WORKSPACE
+   ========================================== */
+
+.workspace-row {
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   SETTINGS FORM
+   ========================================== */
+
+.settings-form {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+
+  gap: 20px;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-field label {
+  margin-bottom: 8px;
+
+  font-weight: 600;
+}
+
+.settings-field input {
+  padding: 12px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}

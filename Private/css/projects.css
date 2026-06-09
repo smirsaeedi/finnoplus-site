@@ -1,0 +1,108 @@
+/* ==========================================
+   PROJECTS PAGE
+   ========================================== */
+
+.project-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.project-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.project-card {
+  background: #ffffff;
+  border: 1px solid #e6e1ec;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+  transition: 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.project-card h3 {
+  margin: 0 0 8px 0;
+  color: #2f075f;
+  font-size: 18px;
+}
+
+.project-description {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 14px;
+  min-height: 38px;
+}
+
+.project-preview {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.project-preview th,
+.project-preview td {
+  border: 1px solid #e5e5e5;
+  padding: 6px;
+  text-align: left;
+}
+
+.project-preview th {
+  background: #f6f2fb;
+  color: #3b0b70;
+}
+
+.project-card-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.project-card-actions button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #7c3aed;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.project-card-actions button:hover {
+  background: #6d28d9;
+}
+
+.project-search {
+  flex: 1;
+  min-width: 250px;
+  max-width: 400px;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.project-search:focus {
+  border-color: #7c3aed;
+}
+
+@media (max-width: 1100px) {
+  .project-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .project-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

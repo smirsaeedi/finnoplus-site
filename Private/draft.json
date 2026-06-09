@@ -1,0 +1,10 @@
+{
+  "name": "Materials",
+  "type": "resource",
+  "description": "Material costs for residential construction projects in Ontario.",
+  "version": "v1",
+  "createdBy": "Saeed",
+  "createdDate": "2026-06-07T14:30:00",
+  "lastModified": "2026-06-07T14:30:00",
+  "rowCount": 0
+}

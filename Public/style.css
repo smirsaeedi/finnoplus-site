@@ -1,0 +1,798 @@
+/* =========================
+   Global Reset
+========================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   Base Styles
+========================= */
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #222222;
+  background-color: #f8f9fa;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* =========================
+   Header
+========================= */
+
+.site-header {
+  background-color: #3B1A69;
+  color: white;
+  padding: 20px 0;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.site-nav {
+  display: flex;
+  gap: 25px;
+}
+
+.site-nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.site-nav a:hover {
+  color: #d8c8ff;
+}
+
+/* =========================
+   General Sections
+========================= */
+
+.section {
+  padding: 80px 0;
+  border-bottom: 1px solid #dddddd;
+  background-color: white;
+}
+
+.section:nth-child(even) {
+  background-color: #f4f4f8;
+}
+
+.section h2 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #532787;
+}
+
+.section p {
+  font-size: 18px;
+  max-width: 800px;
+}
+
+/* =========================
+   Hero Section
+========================= */
+
+.hero-title {
+  font-size: 3rem;
+}
+
+.hero-tagline {
+  display: inline-block;
+  padding: 1px 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+
+.hero-buttons {
+  margin-top: 30px;
+}
+
+/* =========================
+   Why Finnoplus Section
+========================= */
+
+.why-section {
+  background: #f8f7fc;
+}
+
+.why-headline {
+  font-size: 1.25rem;
+  color: #374151;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.why-intro {
+  max-width: 850px;
+  line-height: 1.7;
+  color: #333333;
+  font-size: 1.05rem;
+}
+
+.reason-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 35px;
+  margin-bottom: 35px;
+}
+
+.reason-card {
+  background: white;
+  padding: 20px 24px;
+  border-radius: 12px;
+  border-left: 5px solid #5b2ca0;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  font-weight: 600;
+  color: #222222;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reason-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+}
+
+.why-summary {
+  max-width: 850px;
+  font-size: 1.00 rem;
+  font-weight: 600;
+  color: #2d1b69;
+  line-height: 1.7;
+}
+
+/* =========================
+   How FinnoPlus Helps Section
+========================= */
+
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.capability-card {
+  min-height: 220px;
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.capability-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+}
+
+.capability-card h3 {
+  color: #5b2ca0;
+  margin-bottom: 15px;
+  font-size: 1.25rem;
+}
+
+.capability-card p {
+  color: #222222;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* =========================
+   How Finnoplus Works Section
+========================= */
+
+.workflow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.workflow-card {
+  width: 280px;
+  min-height: 220px;
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.workflow-card h3 {
+  color: #5b2ca0;
+  margin-bottom: 15px;
+}
+
+.workflow-card p {
+  line-height: 1.7;
+}
+
+.workflow-arrow {
+  font-size: 2rem;
+  color: #5b2ca0;
+  font-weight: bold;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.btn-primary {
+  display: inline-block;
+  background-color: #532787;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #3B1A69;
+}
+
+.btn-secondary {
+  margin-left: 15px;
+}
+
+/* =========================
+   Footer
+========================= */
+
+.site-footer {
+  background-color: #3B1A69;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .site-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .section h2 {
+    font-size: 1.6rem;
+  }
+
+  .section p {
+    font-size: 16px;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .reason-grid,
+  .capability-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-secondary {
+    margin-left: 0;
+    margin-top: 15px;
+  }
+}
+
+/* =========================
+   Features Page
+========================= */
+
+.features-hero {
+  background-color: #f8f7fc;
+}
+
+.features-hero h2 {
+  font-size: 2.4rem;
+  max-width: 850px;
+}
+
+.features-hero p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  max-width: 850px;
+}
+
+.feature-category h2,
+.analytics-platform h2 {
+  margin-bottom: 35px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.two-card-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.feature-card,
+.platform-card {
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  border-left: 5px solid #5b2ca0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover,
+.platform-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+}
+
+.feature-card h3,
+.platform-card h3 {
+  color: #5b2ca0;
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+}
+
+.feature-card p,
+.platform-card p {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.feature-card h4,
+.platform-card h4 {
+  color: #2d1b69;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.feature-card ul,
+.platform-card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.feature-card li,
+.platform-card li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.feature-card li::before,
+.platform-card li::before {
+  content: "✓ ";
+  color: #5b2ca0;
+  font-weight: bold;
+}
+
+.platform-card {
+  max-width: 850px;
+}
+
+.features-cta {
+  text-align: center;
+  background-color: white;
+}
+
+.features-cta h2 {
+  color: #532787;
+}
+
+.features-cta p {
+  color: #555555;
+  margin: 0 auto;
+}
+
+/* =========================
+   Features Page Responsive
+========================= */
+
+@media (max-width: 900px) {
+  .feature-grid,
+  .two-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-hero h2 {
+    font-size: 1.9rem;
+  }
+}
+
+/* =========================
+   Solutions Page
+========================= */
+
+.solutions-hero {
+  background-color: #f8f7fc;
+}
+
+.solutions-hero h2 {
+  font-size: 2.4rem;
+  max-width: 850px;
+}
+
+.solutions-hero p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  max-width: 850px;
+}
+
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.solution-card {
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+  border-top: 5px solid #5b2ca0;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.solution-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+}
+
+.solution-card h3 {
+  color: #5b2ca0;
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+}
+
+.solution-card p {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.solution-card h4 {
+  color: #2d1b69;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.solution-card ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 18px;
+}
+
+.solution-card li {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.solution-card li::before {
+  content: "✓ ";
+  color: #5b2ca0;
+  font-weight: bold;
+}
+
+.solution-card a {
+  color: #5b2ca0;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.solution-card a:hover {
+  text-decoration: underline;
+}
+
+/* Industries */
+
+.industry-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.industry-list span {
+  background: white;
+  color: #5b2ca0;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* CTA */
+
+.solutions-cta {
+  text-align: center;
+  background-color: white;
+}
+
+.solutions-cta h2 {
+  color: #532787;
+}
+
+.solutions-cta p {
+  color: #555555;
+  margin: 0 auto;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .solution-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .solutions-hero h2 {
+    font-size: 1.9rem;
+  }
+}
+
+/* =========================
+   About Page
+========================= */
+
+.about-hero {
+  background-color: #f8f7fc;
+}
+
+.about-hero h2,
+.about-story h2,
+.beliefs-section h2,
+.about-focus h2,
+.looking-ahead h2 {
+  margin-bottom: 25px;
+}
+
+.about-hero p,
+.about-story p,
+.about-focus p,
+.looking-ahead p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 850px;
+}
+
+.about-focus-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.about-focus-list span {
+  background: white;
+  color: #5b2ca0;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.belief-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.belief-card {
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+  border-left: 5px solid #5b2ca0;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.belief-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+}
+
+.belief-card h3 {
+  color: #5b2ca0;
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+}
+
+.belief-card p {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.looking-ahead {
+  background-color: #f8f7fc;
+}
+
+@media (max-width: 900px) {
+  .belief-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   Contact Page
+========================= */
+
+.contact-hero {
+  background-color: #f8f7fc;
+}
+
+.contact-hero h2 {
+  font-size: 1.9rem;
+}
+
+.contact-hero p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  max-width: 850px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.contact-form-card,
+.contact-info-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.contact-form-card h2,
+.contact-info-card h2 {
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  font-weight: 600;
+  color: #2d1b69;
+  margin-bottom: 8px;
+}
+
+.contact-form label span {
+  color: #777777;
+  font-weight: normal;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #5b2ca0;
+}
+
+.contact-info-item {
+  margin-bottom: 25px;
+}
+
+.contact-info-item h3 {
+  color: #5b2ca0;
+  margin-bottom: 6px;
+}
+
+.contact-info-item p {
+  font-size: 1rem;
+  color: #333333;
+}
+
+.demo-box {
+  margin-top: 30px;
+  padding: 24px;
+  border-radius: 12px;
+  background-color: #f8f7fc;
+}
+
+.demo-box h3 {
+  color: #5b2ca0;
+  margin-bottom: 12px;
+}
+
+.demo-box p {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.challenges-section {
+  background-color: #f8f7fc;
+}
+
+.challenge-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.challenge-pill-list span {
+  background: white;
+  color: #5b2ca0;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-hero h2 {
+    font-size: 1.9rem;
+  }
+}

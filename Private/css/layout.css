@@ -1,0 +1,97 @@
+/* ==========================================
+   APP LAYOUT
+   ========================================== */
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+
+.sidebar {
+  width: 240px;
+  background: #e5e5e5;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 24px;
+
+  font-size: 1.4rem;
+  font-weight: bold;
+
+  color: #3B1A69;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-item {
+  padding: 16px 30px;
+
+  text-decoration: none;
+  color: #444;
+
+  font-size: 1rem;
+
+  transition: background 0.2s ease;
+}
+
+.nav-item:hover {
+  background: #dcdcdc;
+}
+
+.nav-item.active {
+  background: #d9d9d9;
+}
+
+.nav-item.settings {
+  margin-top: auto;
+  font-weight: bold;
+}
+
+/* ==========================================
+   MAIN CONTENT
+   ========================================== */
+
+.content {
+  flex: 1;
+  padding: 30px;
+
+  overflow-y: auto;
+}
+
+.content-header {
+  margin-bottom: 30px;
+}
+
+.content-header h1 {
+  color: #3B1A69;
+}
+
+.content-header p {
+  color: #666;
+  margin-top: 8px;
+}
+
+/* ==========================================
+   GENERIC CONTENT CARDS
+   ========================================== */
+
+.placeholder-card {
+  background: white;
+
+  padding: 30px;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 4px 15px rgba(0,0,0,0.08);
+}

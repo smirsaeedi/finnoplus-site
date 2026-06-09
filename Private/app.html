@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ==========================================
+       BASIC PAGE SETTINGS
+       ========================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FinnoPlus App</title>
+
+  <!-- ==========================================
+       GLOBAL CSS FILES
+       These styles are shared across the app.
+       ========================================== -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modal.css">
+
+  <!-- ==========================================
+       PAGE-SPECIFIC CSS FILES
+       Each main section has its own CSS file.
+       ========================================== -->
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/resources.css">
+  <link rel="stylesheet" href="css/works.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/portfolios.css">
+  <link rel="stylesheet" href="css/reports.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+
+<body>
+
+  <!-- ==========================================
+       APP LAYOUT WRAPPER
+       Contains the sidebar and the main content area.
+       ========================================== -->
+  <div class="app-layout">
+
+    <!-- ==========================================
+         SIDEBAR NAVIGATION
+         Each link uses data-section to show/hide pages.
+         JavaScript reads data-section and activates the matching section.
+         ========================================== -->
+    <aside class="sidebar">
+
+      <div class="sidebar-header">
+        FinnoPlus
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <a href="#" class="nav-item active" data-section="dashboardSection">
+          Dashboard
+        </a>
+
+        <a href="#" class="nav-item" data-section="resourcesSection">
+          Resources
+        </a>
+
+        <a href="#" class="nav-item" data-section="worksSection">
+          Works
+        </a>
+
+        <a href="#" class="nav-item" data-section="projectsSection">
+          Projects
+        </a>
+
+        <a href="#" class="nav-item" data-section="portfoliosSection">
+          Portfolios
+        </a>
+
+        <a href="#" class="nav-item" data-section="reportsSection">
+          Reports
+        </a>
+
+        <a href="#" class="nav-item" data-section="settingsSection">
+          Settings
+        </a>
+
+      </nav>
+
+    </aside>
+
+    <!-- ==========================================
+         MAIN CONTENT AREA
+         All app pages/sections are placed here.
+         Only one section should have active-section at a time.
+         ========================================== -->
+    <main class="content">
+
+      <!-- ==========================================
+           DASHBOARD SECTION
+           Shows a high-level summary of all local folders.
+           ========================================== -->
+      <section id="dashboardSection" class="page-section active-section">
+
+        <div class="content-header">
+          <h1>Dashboard</h1>
+          <p>Overview of your local FinnoPlus workspace.</p>
+        </div>
+
+        <div class="dashboard-grid">
+
+          <!-- Resources dashboard card -->
+          <div class="dashboard-card">
+            <h3>Resources</h3>
+
+            <div class="dashboard-count" id="resourceCount">
+              0 Tables
+            </div>
+
+            <div class="dashboard-files" id="resourceFiles"></div>
+
+            <a href="#" class="dashboard-link" data-section="resourcesSection">
+              Open Resources
+            </a>
+          </div>
+
+          <!-- Works dashboard card -->
+          <div class="dashboard-card">
+            <h3>Works</h3>
+
+            <div class="dashboard-count" id="workCount">
+              0 Tables
+            </div>
+
+            <div class="dashboard-files" id="workFiles"></div>
+
+            <a href="#" class="dashboard-link" data-section="worksSection">
+              Open Works
+            </a>
+          </div>
+
+          <!-- Projects dashboard card -->
+          <div class="dashboard-card">
+            <h3>Projects</h3>
+
+            <div class="dashboard-count" id="projectCount">
+              0 Tables
+            </div>
+
+            <div class="dashboard-files" id="projectFiles"></div>
+
+            <a href="#" class="dashboard-link" data-section="projectsSection">
+              Open Projects
+            </a>
+          </div>
+
+          <!-- Portfolios dashboard card -->
+          <div class="dashboard-card">
+            <h3>Portfolios</h3>
+
+            <div class="dashboard-count" id="portfolioCount">
+              0 Tables
+            </div>
+
+            <div class="dashboard-files" id="portfolioFiles"></div>
+
+            <a href="#" class="dashboard-link" data-section="portfoliosSection">
+              Open Portfolios
+            </a>
+          </div>
+
+          <!-- Reports dashboard card -->
+          <div class="dashboard-card">
+            <h3>Reports</h3>
+
+            <div class="dashboard-count" id="reportCount">
+              0 Tables
+            </div>
+
+            <div class="dashboard-files" id="reportFiles"></div>
+
+            <a href="#" class="dashboard-link" data-section="reportsSection">
+              Open Reports
+            </a>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ==========================================
+           RESOURCES SECTION
+           Resource tables store reusable cost data:
+           materials, labour, equipment, suppliers, etc.
+           ========================================== -->
+      <section id="resourcesSection" class="page-section">
+
+        <div class="content-header">
+          <h1>Resources</h1>
+          <p>Create, open, and manage resource tables used across works and projects.</p>
+        </div>
+
+        <!-- Resource toolbar buttons -->
+        <div class="resource-toolbar">
+
+          <button id="openResourceModalBtn" class="app-btn-primary">
+            + New Resource Table
+          </button>
+
+          <button id="sortResourcesByDateBtn" class="app-btn-secondary">
+            Sort by Date
+          </button>
+
+          <button id="sortResourcesByNameBtn" class="app-btn-secondary">
+            Sort by Name
+          </button>
+
+        </div>
+
+        <!-- Resource filter panel -->
+        <div class="resource-filter-panel">
+
+          <div id="resourceFilterRows">
+
+            <!-- Default resource filter row.
+                 The first row should not be removed by JavaScript. -->
+            <div class="resource-filter-row">
+
+              <input
+                class="resource-filter-input"
+                placeholder="Filter word"
+              >
+
+              <select class="resource-filter-field">
+                <option value="tableName">Table Name</option>
+                <option value="firstColumn">First Column</option>
+                <option value="notes">Notes</option>
+              </select>
+
+              <button class="add-resource-filter-btn" type="button">
+                ➕
+              </button>
+
+              <button class="remove-resource-filter-btn" type="button">
+                🗑
+              </button>
+
+            </div>
+
+          </div>
+
+          <button id="applyResourceFilterBtn" type="button">
+            Filter
+          </button>
+
+        </div>
+
+        <!-- Resource cards are created dynamically by resources.js -->
+        <div id="resourceCardsGrid" class="resource-cards-grid"></div>
+
+      </section>
+
+      <!-- ==========================================
+           WORKS SECTION
+           Work tables combine resource items into work packages.
+           Example: concrete slab, excavation, framing, finishing.
+           ========================================== -->
+      <section id="worksSection" class="page-section">
+
+        <div class="content-header">
+          <h1>Works</h1>
+          <p>Create, open, and manage work tables built from resources.</p>
+        </div>
+
+        <!-- Work toolbar buttons -->
+        <div class="work-toolbar">
+
+          <button id="openWorkModalBtn" class="app-btn-primary">
+            + New Work Table
+          </button>
+
+          <button id="sortWorksByDateBtn" class="app-btn-secondary">
+            Sort by Date
+          </button>
+
+          <button id="sortWorksByNameBtn" class="app-btn-secondary">
+            Sort by Name
+          </button>
+
+        </div>
+
+        <!-- Work filter panel -->
+        <div class="work-filter-panel">
+
+          <div id="workFilterRows">
+
+            <!-- Default work filter row.
+                 Extra rows can be added with the plus button. -->
+            <div class="work-filter-row">
+
+              <input
+                class="work-filter-input"
+                placeholder="Filter word"
+              >
+
+              <select class="work-filter-field">
+                <option value="tableName">Table Name</option>
+                <option value="firstColumn">First Column</option>
+                <option value="notes">Notes</option>
+              </select>
+
+              <button class="add-work-filter-btn" type="button">
+                ➕
+              </button>
+
+            </div>
+
+          </div>
+
+          <button id="applyWorkFilterBtn" type="button">
+            Filter
+          </button>
+
+        </div>
+
+        <!-- Work cards will be created dynamically by works.js -->
+        <div id="workCardsGrid" class="work-cards-grid"></div>
+
+      </section>
+
+      <!-- ==========================================
+           PROJECTS SECTION
+           Placeholder for future project tables.
+           ========================================== -->
+      <section id="projectsSection" class="page-section">
+
+        <div class="content-header">
+          <h1>Projects</h1>
+          <p>Projects section coming soon.</p>
+        </div>
+
+      </section>
+
+      <!-- ==========================================
+           PORTFOLIOS SECTION
+           Placeholder for future portfolio tables.
+           ========================================== -->
+      <section id="portfoliosSection" class="page-section">
+
+        <div class="content-header">
+          <h1>Portfolios</h1>
+          <p>Portfolios section coming soon.</p>
+        </div>
+
+      </section>
+
+      <!-- ==========================================
+           REPORTS SECTION
+           Placeholder for future report generation.
+           ========================================== -->
+      <section id="reportsSection" class="page-section">
+
+        <div class="content-header">
+          <h1>Reports</h1>
+          <p>Reports section coming soon.</p>
+        </div>
+
+      </section>
+
+      <!-- ==========================================
+           SETTINGS SECTION
+           Lets the user select the FinnoPlus workspace folder
+           and define estimating defaults.
+           ========================================== -->
+      <section id="settingsSection" class="page-section">
+
+        <div class="content-header">
+          <h1>Settings</h1>
+          <p>Manage your FinnoPlus workspace and estimating defaults.</p>
+        </div>
+
+        <!-- Working directory settings -->
+        <div class="settings-card">
+
+          <h2>Working Directory</h2>
+
+          <div class="workspace-row">
+            <strong>Current Folder:</strong>
+
+            <span id="currentWorkspace">
+              Not selected
+            </span>
+          </div>
+
+          <button id="selectFolderBtn" class="app-btn-primary">
+            Select Folder
+          </button>
+
+        </div>
+
+        <!-- Default estimating values -->
+        <div class="settings-card">
+
+          <h2>Estimating Defaults</h2>
+
+          <div class="settings-form">
+
+            <div class="settings-field">
+              <label for="defaultMarkup">
+                Default Markup (%)
+              </label>
+
+              <input
+                id="defaultMarkup"
+                type="number"
+                min="0"
+                step="0.1"
+                value="10"
+              >
+            </div>
+
+            <div class="settings-field">
+              <label for="defaultContingency">
+                Default Contingency (%)
+              </label>
+
+              <input
+                id="defaultContingency"
+                type="number"
+                min="0"
+                step="0.1"
+                value="5"
+              >
+            </div>
+
+          </div>
+
+          <button id="saveSettingsBtn" class="app-btn-primary">
+            Save Settings
+          </button>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ==========================================
+       CREATE RESOURCE MODAL
+       Opens when user clicks + New Resource Table.
+       ========================================== -->
+  <div id="resourceModal" class="modal-overlay">
+
+    <div class="modal-box">
+
+      <div class="modal-header">
+        <h2>Create Resource Table</h2>
+
+        <button id="closeResourceModalBtn" class="modal-close">
+          ×
+        </button>
+      </div>
+
+      <div class="modal-form">
+
+        <div class="form-field">
+          <label for="resourceNameInput">
+            Resource Table Name
+          </label>
+
+          <input
+            id="resourceNameInput"
+            type="text"
+            placeholder="Example: Materials v1"
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="resourceTypeSelect">
+            Resource Type
+          </label>
+
+          <select id="resourceTypeSelect">
+            <option value="">Select resource type</option>
+            <option value="materials">Materials</option>
+            <option value="labour">Labour</option>
+            <option value="equipment">Equipment</option>
+            <option value="subcontractors">Subcontractors</option>
+            <option value="services">Services</option>
+            <option value="suppliers">Suppliers</option>
+            <option value="assemblies">Assemblies</option>
+            <option value="crews">Crews</option>
+            <option value="consumables">Consumables</option>
+            <option value="temporaryFacilities">Temporary Facilities</option>
+            <option value="transportation">Transportation</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+
+        <div class="form-field" id="customHeadersField">
+          <label for="customHeadersInput">
+            Custom Headers
+          </label>
+
+          <input
+            id="customHeadersInput"
+            type="text"
+            placeholder="Example: Item, Unit, Cost, Notes"
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="resourceDescriptionInput">
+            Description
+          </label>
+
+          <textarea
+            id="resourceDescriptionInput"
+            placeholder="Write a short description..."
+          ></textarea>
+        </div>
+
+        <p id="resourceCreateMessage" class="resource-message"></p>
+
+        <div class="modal-actions">
+
+          <button id="cancelResourceModalBtn" class="app-btn-secondary">
+            Cancel
+          </button>
+
+          <button id="createResourceTableBtn" class="app-btn-primary">
+            Create Table
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ==========================================
+       RESOURCE EDITOR MODAL
+       Opens when user clicks the edit button on a resource card.
+       The editable table is created dynamically by resourceEditor.js.
+       ========================================== -->
+  <div id="resourceEditorModal" class="resource-editor-modal">
+
+    <div class="resource-editor-box">
+
+      <div class="resource-editor-header">
+        <h2 id="resourceEditorTitle">Edit Resource</h2>
+
+        <button id="closeResourceEditorBtn" class="resource-editor-close">
+          ×
+        </button>
+      </div>
+
+      <div class="resource-editor-actions">
+
+        <button id="addResourceRowBtn" type="button">
+          + Add Row
+        </button>
+
+        <button id="removeResourceRowBtn" type="button">
+          - Remove Selected Row
+        </button>
+
+      </div>
+
+      <div id="resourceEditorTableWrap" class="resource-editor-table-wrap"></div>
+
+      <div class="resource-editor-footer">
+
+        <span id="resourceEditorMessage" class="resource-editor-message"></span>
+
+        <button id="resetResourceChangesBtn" type="button">
+          Reset
+        </button>
+
+        <button id="saveResourceChangesBtn" type="button">
+          Save
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ==========================================
+     WORK CREATE MODAL
+     ========================================== -->
+
+<div id="workModal" class="modal-overlay">
+
+  <div class="modal-box">
+
+    <div class="modal-header">
+      <h2>Create Work Table</h2>
+
+      <button id="closeWorkModalBtn" class="modal-close">
+        ×
+      </button>
+    </div>
+
+    <div class="modal-form">
+
+      <div class="form-field">
+        <label for="workNameInput">Work Table Name</label>
+
+        <input
+          id="workNameInput"
+          type="text"
+          placeholder="Example: Concrete Works v1"
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="workDescriptionInput">Description</label>
+
+        <textarea
+          id="workDescriptionInput"
+          placeholder="Write a short description..."
+        ></textarea>
+      </div>
+
+      <p id="workCreateMessage" class="resource-message"></p>
+
+      <div class="modal-actions">
+
+        <button id="cancelWorkModalBtn" class="app-btn-secondary">
+          Cancel
+        </button>
+
+        <button id="createWorkTableBtn" class="app-btn-primary">
+          Create Table
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ==========================================
+     Delete Resource MODAL - START
+      This modal is used to confirm deletion of a resource.
+     ========================================== -->
+<div id="deleteResourceModal" class="modal-overlay">
+
+  <div class="delete-modal-box">
+
+    <div class="delete-modal-header">
+      <div class="delete-icon">🗑</div>
+
+      <div>
+        <h3>Delete Resource Table</h3>
+        <p>This action cannot be undone.</p>
+      </div>
+    </div>
+
+    <div class="delete-table-info">
+      <p><strong>Table:</strong> <span id="deleteResourceTableName"></span></p>
+      <p><strong>ID:</strong> <span id="deleteResourceTableId"></span></p>
+      <p><strong>Description:</strong> <span id="deleteResourceTableDescription"></span></p>
+    </div>
+
+    <p class="delete-confirm-message">
+      Are you sure you want to delete this resource table?
+    </p>
+
+    <div class="delete-modal-actions">
+      <button id="cancelDeleteResourceBtn" class="app-btn-secondary">
+        Discard
+      </button>
+
+      <button id="confirmDeleteResourceBtn" class="app-btn-danger">
+        Yes, Delete
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ==========================================
+     Delete Resource MODAL - END
+      
+     ========================================== --> 
+     
+     
+  <!-- ==========================================
+     Delete Work MODAL - START
+      This modal is used to confirm deletion of a work table.
+     ========================================== -->
+<div id="deleteWorkModal" class="modal-overlay">
+
+  <div class="delete-modal-box">
+
+    <div class="delete-modal-header">
+      <div class="delete-icon">🗑</div>
+
+      <div>
+        <h3>Delete Work Table</h3>
+        <p>This action cannot be undone.</p>
+      </div>
+    </div>
+
+    <div class="delete-table-info">
+      <p><strong>Table:</strong> <span id="deleteWorkTableName"></span></p>
+      <p><strong>ID:</strong> <span id="deleteWorkTableId"></span></p>
+      <p><strong>Description:</strong> <span id="deleteWorkTableDescription"></span></p>
+    </div>
+
+    <p class="delete-confirm-message">
+      Are you sure you want to delete this work table?
+    </p>
+
+    <div class="delete-modal-actions">
+      <button id="cancelDeleteWorkBtn" class="app-btn-secondary">
+        Discard
+      </button>
+
+      <button id="confirmDeleteWorkBtn" class="app-btn-danger">
+        Yes, Delete
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+  <!-- ==========================================
+     Delete Work MODAL - END
+     ========================================== -->
+
+  <!-- ==========================================
+       JAVASCRIPT FILES
+       Order matters:
+       1. workspace/settings initialize workspace access.
+       2. dashboard/resources load page data.
+       3. modal/editor/navigation handle user interaction.
+       ========================================== -->
+  <script src="js/workspace.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/resources.js"></script>
+  <script src="js/works.js"></script>
+  <script src="js/workModal.js"></script>
+  <script src="js/resourceEditor.js"></script>
+  <script src="js/resourceModal.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>

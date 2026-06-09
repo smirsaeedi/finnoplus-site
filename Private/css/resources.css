@@ -1,0 +1,565 @@
+/* ==========================================
+   RESOURCES PAGE
+   File: resources.css
+   Purpose:
+   Styles the Resources page, including:
+   - Top toolbar
+   - Search and filter controls
+   - Resource cards
+   - Resource preview tables
+   - Resource editor modal
+   - Responsive layout
+   ========================================== */
+
+/* ==========================================
+   1. TOOLBAR
+   ========================================== */
+
+/* Main row at the top of the Resources page.
+   Usually contains the New Resource button, search box,
+   and filter panel. */
+.resource-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+/* Search input used to search resource cards. */
+.resource-search {
+  flex: 1;
+  min-width: 250px;
+  max-width: 400px;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+/* Purple border when the user clicks inside the search box. */
+.resource-search:focus {
+  border-color: #7c3aed;
+}
+
+/* ==========================================
+   RESOURCE TOOLBAR BUTTONS
+   ========================================== */
+
+.resource-toolbar button {
+  font-size: 15px;
+
+  padding: 8px 14px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  color: #3B1A69;
+
+  background: #f6f2fb;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.resource-toolbar button:hover {
+  background: #ede5f8;
+
+  border-color: #c4b5e8;
+}
+
+/* ==========================================
+   2. FILTER PANEL
+   ========================================== */
+
+/* Container for all filter rows.
+   margin-left: auto pushes the filter panel to the right side
+   of the toolbar. */
+.resource-filter-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* One filter line containing:
+   - text input
+   - field dropdown
+   - remove button
+   - optional add button */
+.resource-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Text box where the user enters the filter word. */
+.resource-filter-input {
+  width: 180px;
+}
+
+/* Dropdown where the user selects what field to filter by. */
+.resource-filter-field {
+  min-width: 170px;
+}
+
+/* Shared styling for filter input and dropdown. */
+.resource-filter-input,
+.resource-filter-field {
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Small icon buttons beside each filter row. */
+.remove-resource-filter-btn,
+.add-resource-filter-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+/* Remove filter button. */
+.remove-resource-filter-btn {
+  color: #666;
+}
+
+.remove-resource-filter-btn:hover {
+  color: #dc2626;
+}
+
+/* Add filter button. */
+.add-resource-filter-btn {
+  color: #16a34a;
+}
+
+.add-resource-filter-btn:hover {
+  color: #15803d;
+}
+
+/* Button that applies all active filters. */
+#applyResourceFilterBtn {
+  padding: 9px 16px;
+  margin-bottom: 18px;
+  border: none;
+  border-radius: 8px;
+  background: #7c3aed;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#applyResourceFilterBtn:hover {
+  background: #6d28d9;
+}
+
+/* ==========================================
+   3. RESOURCE CARDS GRID
+   ========================================== */
+
+/* Grid layout for all resource cards. */
+.resource-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* ==========================================
+   4. RESOURCE CARD
+   ========================================== */
+
+/* Individual resource card. */
+.resource-card {
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e6e1ec;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Slight lift effect when hovering over a card. */
+.resource-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Top row inside each card.
+   Usually contains the resource title and action buttons. */
+.resource-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+/* Resource card title. */
+.resource-card-header h3 {
+  margin: 0;
+  color: #2f075f;
+  font-size: 18px;
+}
+
+/* Short description or note shown inside the card. */
+.resource-description {
+  min-height: 38px;
+  margin-bottom: 14px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* ==========================================
+   5. RESOURCE CARD ACTIONS
+   ========================================== */
+
+/* Container for edit and delete buttons. */
+.resource-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Shared style for edit/delete icon buttons. */
+.resource-edit-btn,
+.resource-delete-btn {
+  padding: 2px;
+  background: transparent;
+  border: none;
+  color: #666;
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.resource-edit-btn:hover,
+.resource-delete-btn:hover {
+  color: #3b1a69;
+}
+
+/* ==========================================
+   6. RESOURCE PREVIEW TABLE
+   ========================================== */
+
+/* Small table preview shown inside each resource card. */
+.resource-preview {
+  width: 100%;
+  margin-bottom: 14px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.resource-preview th,
+.resource-preview td {
+  padding: 6px;
+  border: 1px solid #e5e5e5;
+  text-align: left;
+}
+
+.resource-preview th {
+  background: #f6f2fb;
+  color: #3b0b70;
+}
+
+/* ==========================================
+   7. RESOURCE EDITOR MODAL
+   ========================================== */
+
+/* Full-screen dark overlay.
+   Hidden by default. JavaScript should change display to flex
+   when the editor is opened. */
+.resource-editor-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+/* White modal box that contains the resource table editor. */
+.resource-editor-box {
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  max-width: 1200px;
+  height: 85vh;
+  padding: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Header area inside the editor modal. */
+.resource-editor-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.resource-editor-header h2 {
+  margin: 0;
+  color: #2f075f;
+}
+
+/* Close button in the top-right corner of the editor. */
+.resource-editor-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #dc2626;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.resource-editor-close:hover {
+  background: #fee2e2;
+  border-color: #fecaca;
+}
+
+/* Small success/status text inside the editor. */
+.resource-editor-message {
+  margin-right: auto;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+/* Larger green success message box. */
+.success-message {
+  margin-bottom: 16px;
+  padding: 12px;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  color: #166534;
+  font-weight: 600;
+}
+
+/* ==========================================
+   8. RESOURCE EDITOR ACTIONS
+   ========================================== */
+
+/* Button row above the editor table. */
+.resource-editor-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* Button row below the editor table. */
+.resource-editor-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Shared editor button styling. */
+.resource-editor-actions button,
+.resource-editor-footer button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==========================================
+   9. RESOURCE EDITOR TABLE
+   ========================================== */
+
+/* Main editable table inside the modal. */
+.resource-editor-table {
+  width: 100%;
+  background: #ffffff;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.resource-editor-table th,
+.resource-editor-table td {
+  min-width: 130px;
+  padding: 10px;
+  border: 1px solid #d6d6d6;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Sticky table header stays visible when the table scrolls. */
+.resource-editor-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f6f2fb;
+  color: #2f075f;
+  font-weight: 700;
+}
+
+/* Editable cells. */
+.resource-editor-table td {
+  background: #ffffff;
+  outline: none;
+}
+
+/* Highlights the active cell while editing. */
+.resource-editor-table td:focus {
+  background: #faf5ff;
+  box-shadow: inset 0 0 0 2px #7c3aed;
+}
+
+/* Highlights selected rows. */
+.resource-editor-table tr.selected-row td {
+  background: #f3e8ff;
+}
+
+.delete-modal-box {
+  background: white;
+  width: 460px;
+  max-width: 90%;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.delete-modal-header {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.delete-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #FDECEC;
+  color: #B42318;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.delete-modal-header h3 {
+  margin: 0;
+  color: #1f1f1f;
+}
+
+.delete-modal-header p {
+  margin: 4px 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.delete-table-info {
+  background: #F8F7FB;
+  border: 1px solid #E3DDF2;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.delete-table-info p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.delete-confirm-message {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.delete-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.app-btn-danger {
+  background: #B42318;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.app-btn-danger:hover {
+  background: #971B12;
+}
+
+.resource-id {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 4px;
+}
+
+.resource-description {
+  color: #444;
+  margin-bottom: 14px;
+}
+
+.resource-date {
+  font-size: 12px;
+  color: #8a8a8a;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   10. RESPONSIVE DESIGN
+   ========================================== */
+
+/* Medium screens: show two cards per row. */
+@media (max-width: 1100px) {
+  .resource-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Small screens: show one card per row. */
+@media (max-width: 768px) {
+  .resource-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .resource-search,
+  .resource-filter-panel {
+    width: 100%;
+    max-width: none;
+  }
+
+  .resource-filter-panel {
+    margin-left: 0;
+  }
+
+  .resource-filter-row {
+    flex-wrap: wrap;
+  }
+
+  .resource-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
